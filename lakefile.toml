@@ -2,6 +2,10 @@ name = "aoc2026"
 version = "0.1.0"
 defaultTargets = ["aoc2026"]
 
+[[lean_lib]]
+name = "Days"
+roots = ["Days"]
+
 [[lean_exe]]
 name = "aoc2026"
 root = "Main"
