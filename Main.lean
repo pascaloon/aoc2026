@@ -1,7 +1,9 @@
 import Days.Day1
+import Days.Day2
 
 def parts := [
-  (Days.Day1.part1, Days.Day1.part2)
+  (Days.Day1.part1, Days.Day1.part2),
+  (Days.Day2.part1, Days.Day2.part2)
   ]
 
 def invoke (day part: Nat) : IO String := do
