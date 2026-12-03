@@ -23,8 +23,17 @@ def part1 (data: String): String :=
  |>.2
  |> toString
 
+partial def walk (pos: Int) (choices: List Int): Int :=
+  match choices
+    |> List.map (fun c => (c, move pos c))
+    |> List.maxOn? Prod.snd
+  with
+  | none => 0
+  | some (next, dist) => dist + walk next (choices.erase next)
+
 def part2 (data: String): String :=
-  data
+  let prog := (parse data)
+  walk (letter_to_pos 'r') prog |> toString
 
 end Days.Day2
 
@@ -40,5 +49,10 @@ namespace Days.Day2.Tests
 #guard part1 "roygbv" = "11"
 #guard part1 "vbgyor" = "30"
 #guard part1 "vvvvvv" = "35"
+
+#guard part2 "rybryb" = "32"
+#guard part2 "vrvbvg" = "33"
+#guard part2 "groovyyoyo" = "55"
+#guard part2 "roygbvroygbvroygbv" = "103"
 
 end Days.Day2.Tests
